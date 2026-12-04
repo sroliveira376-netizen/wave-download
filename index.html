@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAVE — Apps Android</title>
+<meta name="description" content="Baixe WAVE Music e WAVE Launcher — apps Android da NEO DIGITAL.">
+<style>
+  :root{
+    --bg:#05070f; --panel:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
+    --txt:#eef2ff; --mut:#9aa3c0; --acc:#4f8cff; --acc2:#22d3ee;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;overflow-x:hidden}
+
+  /* fundo: gradientes radiais animados */
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .bg::before,.bg::after{content:'';position:absolute;border-radius:50%;filter:blur(120px);opacity:.35}
+  .bg::before{width:560px;height:560px;background:#1e40af;top:-180px;left:-120px;animation:drift 18s ease-in-out infinite alternate}
+  .bg::after{width:480px;height:480px;background:#0e7490;bottom:-160px;right:-100px;animation:drift 22s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.15)}}
+
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+  .logo{font-weight:800;letter-spacing:.18em;font-size:1.05rem}
+  .logo span{color:var(--acc2)}
+  .nav-cta{font-size:.85rem;color:var(--mut);text-decoration:none;border:1px solid var(--line);padding:8px 18px;border-radius:99px;transition:.2s}
+  .nav-cta:hover{color:var(--txt);border-color:var(--acc)}
+
+  /* hero */
+  .hero{text-align:center;padding:72px 0 56px}
+  .hero .kicker{display:inline-block;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--acc2);border:1px solid rgba(34,211,238,.3);padding:7px 16px;border-radius:99px;margin-bottom:26px;background:rgba(34,211,238,.06)}
+  .hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--mut);font-size:1.05rem;max-width:560px;margin:20px auto 0;line-height:1.6}
+
+  /* cards de app */
+  .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;padding:24px 0 64px}
+  .app{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:36px 30px;backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+  .app::before{content:'';position:absolute;inset:0;background:radial-gradient(600px 200px at 50% -10%,rgba(79,140,255,.12),transparent);pointer-events:none}
+  .app:hover{transform:translateY(-5px);border-color:rgba(79,140,255,.45)}
+  .app .icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 8px 30px rgba(79,140,255,.35)}
+  .app h2{font-size:1.45rem;letter-spacing:-.01em}
+  .app .ver{font-size:.78rem;color:var(--acc2);letter-spacing:.06em;text-transform:uppercase}
+  .app .desc{color:var(--mut);font-size:.92rem;line-height:1.6;flex:1}
+  .features{display:flex;flex-wrap:wrap;gap:8px}
+  .features span{font-size:.72rem;color:var(--mut);border:1px solid var(--line);padding:5px 11px;border-radius:99px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;padding:15px;border-radius:14px;background:linear-gradient(135deg,var(--acc),#2563eb);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.03em;transition:filter .15s,transform .15s}
+  .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+  .btn .size{font-weight:400;font-size:.8rem;opacity:.85}
+  .btn.alt{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+  .btn.alt:hover{border-color:var(--acc)}
+
+  /* como instalar */
+  .how{padding:20px 0 80px}
+  .how h3{text-align:center;font-size:1.3rem;margin-bottom:30px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 20px;text-align:center}
+  .step .n{width:34px;height:34px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(79,140,255,.15);color:var(--acc);font-weight:700;border:1px solid rgba(79,140,255,.35)}
+  .step p{color:var(--mut);font-size:.85rem;line-height:1.5}
+  .step b{color:var(--txt)}
+
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;text-align:center;color:var(--mut);font-size:.8rem;line-height:1.8}
+  footer a{color:var(--acc2);text-decoration:none}
+  @media(max-width:560px){.hero{padding:48px 0 36px}.app{padding:28px 22px}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+
+  <nav>
+    <div class="logo">WAVE<span>.</span></div>
+    <a class="nav-cta" href="#apps">Baixar apps</a>
+  </nav>
+
+  <header class="hero">
+    <span class="kicker">NEO DIGITAL</span>
+    <h1>Seus apps.<br><em>Sua música.</em> Seu jeito.</h1>
+    <p>Baixe os apps WAVE direto da fonte — player de música completo e launcher minimalista para Android.</p>
+  </header>
+
+  <section class="apps" id="apps">
+
+    <div class="app">
+      <div class="icon">🎵</div>
+      <h2>WAVE Music</h2>
+      <div class="ver">v1.9.22 · Android 8+</div>
+      <p class="desc">Player completo: música, vídeo, rádio e TV ao vivo. Busca, playlists inteligentes, sincronização na nuvem e downloads.</p>
+      <div class="features">
+        <span>YouTube & rádio</span><span>Playlists</span><span>Sync nuvem</span><span>TV ao vivo</span><span>Downloads</span>
+      </div>
+      <a class="btn" href="https://github.com/sroliveira376-netizen/wave-download/releases/download/latest/WAVE-MUSIC-1.9.22.apk">
+        ⬇ Baixar APK <span class="size">~26 MB</span>
+      </a>
+    </div>
+
+    <div class="app">
+      <div class="icon">🚀</div>
+      <h2>WAVE Launcher</h2>
+      <div class="ver">v1.4 · Android 8+</div>
+      <p class="desc">Home screen minimalista e veloz. Reordene os elementos, favoritos, pastas e barra de música do seu jeito — tudo salvo automaticamente.</p>
+      <div class="features">
+        <span>Home customizável</span><span>Busca 1 toque</span><span>Ordem dos blocos</span><span>Backup JSON</span><span>Leve</span>
+      </div>
+      <a class="btn alt" href="https://github.com/sroliveira376-netizen/wave-download/releases/download/latest/WAVE-LAUNCHER-1.4.apk">
+        ⬇ Baixar APK <span class="size">~13 MB</span>
+      </a>
+    </div>
+
+  </section>
+
+  <section class="how">
+    <h3>Como instalar</h3>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><p>Toque em <b>Baixar APK</b> no app desejado.</p></div>
+      <div class="step"><div class="n">2</div><p>Abra o arquivo baixado — o Android vai pedir permissão de <b>fontes desconhecidas</b>.</p></div>
+      <div class="step"><div class="n">3</div><p>Confirme e <b>instale</b>. Pronto, o app aparece na gaveta.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    WAVE é um projeto <a href="https://github.com/sroliveira376-netizen">NEO DIGITAL</a> · Atualizações via OTA automáticas<br>
+    Dúvidas ou problemas? Fale com a gente pelo WhatsApp.
+  </footer>
+
+</div>
+</body>
+</html>
